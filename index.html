@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LogiRuta Red</title>
+  <link rel="stylesheet" href="css/estilos.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== PANTALLA 1: INICIO ==================== -->
+    <section id="screen-home" class="screen active" aria-label="Inicio">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="logo-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+              <path d="M12 2L20 6.6V17.4L12 22L4 17.4V6.6L12 2Z" fill="#2563EB" />
+              <path d="M12 2L20 6.6L12 11.2L4 6.6L12 2Z" fill="#60A5FA" />
+              <path d="M12 11.2V22L20 17.4V6.6L12 11.2Z" fill="#1D4ED8" />
+            </svg>
+          </div>
+          <div class="badge-count" title="Cantidad de nodos registrados">
+            <span class="dot"></span>
+            <span id="node-count-badge">3</span>
+          </div>
+        </div>
+
+        <button id="btn-go-form" class="btn btn-primary" type="button">
+          + Crear Nodo
+        </button>
+      </header>
+
+      <main class="home-content">
+        <div class="home-text">
+          <h1 class="system-title">LogiRuta Red</h1>
+          <p class="system-desc">
+            Administra puntos de entrega, visualiza sus conexiones en kilómetros
+            y calcula al instante la ruta directa frente a la mejor ruta
+            disponible.
+          </p>
+        </div>
+
+        <div class="home-illustration" aria-hidden="true">
+          <svg viewBox="0 0 240 200" class="net-svg">
+            <line x1="40" y1="55" x2="115" y2="95" stroke="#CBD5E1" stroke-width="3" />
+            <line x1="115" y1="95" x2="195" y2="45" stroke="#2563EB" stroke-width="4" />
+            <line x1="40" y1="150" x2="115" y2="95" stroke="#2563EB" stroke-width="4" />
+            <line x1="115" y1="95" x2="190" y2="150" stroke="#CBD5E1" stroke-width="3" />
+            <line x1="40" y1="55" x2="40" y2="150" stroke="#CBD5E1" stroke-width="2.5" stroke-dasharray="5 5" />
+
+            <circle cx="40" cy="55" r="9" fill="#FFFFFF" stroke="#94A3B8" stroke-width="3" />
+            <circle cx="195" cy="45" r="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="3" />
+            <circle cx="115" cy="95" r="12" fill="#2563EB" stroke="#93C5FD" stroke-width="4" />
+            <circle cx="40" cy="150" r="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="3" />
+            <circle cx="190" cy="150" r="9" fill="#FFFFFF" stroke="#94A3B8" stroke-width="3" />
+          </svg>
+        </div>
+      </main>
+    </section>
+
+    <!-- ==================== PANTALLA 2: #FORMULARIO ==================== -->
+    <section id="screen-form" class="screen" aria-label="Formulario">
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="screen-tag">#Formulario</span>
+        </div>
+        <button id="btn-back-home" class="btn btn-outline" type="button">
+          ← Regresar
+        </button>
+      </header>
+
+      <main class="form-content">
+        <div class="form-group">
+          <label for="input-origin">Donde te ubicas:</label>
+          <input
+            id="input-origin"
+            type="text"
+            list="nodes-datalist"
+            placeholder="Ejemplo: A"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="input-destination">¿A dónde quieres ir?:</label>
+          <input
+            id="input-destination"
+            type="text"
+            list="nodes-datalist"
+            placeholder="Ejemplo: B"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="input-new-node">Añadir Nodo:</label>
+          <div class="inline-row">
+            <input
+              id="input-new-node"
+              type="text"
+              placeholder="Ejemplo: C"
+              autocomplete="off"
+            />
+            <button id="btn-add-node" class="btn btn-secondary" type="button">
+              + Añadir
+            </button>
+          </div>
+        </div>
+
+        <div class="card-panel">
+          <h2 class="panel-title">Registrar o editar conexión (Km)</h2>
+          <div class="edge-grid">
+            <select id="select-from" aria-label="Nodo origen"></select>
+            <select id="select-to" aria-label="Nodo destino"></select>
+            <input
+              id="input-weight"
+              type="number"
+              min="1"
+              step="1"
+              placeholder="Km"
+              aria-label="Distancia en kilómetros"
+            />
+          </div>
+          <button id="btn-add-edge" class="btn btn-secondary full-width" type="button">
+            Guardar conexión
+          </button>
+        </div>
+
+        <div class="chips-section">
+          <span class="chips-label">Nodos registrados:</span>
+          <div id="nodes-list-chips" class="chips-container"></div>
+        </div>
+
+        <p id="form-feedback" class="feedback" role="status" aria-live="polite"></p>
+
+        <div class="form-actions">
+          <button id="btn-calc-route" class="btn btn-primary" type="button">
+            Calcular Mejor Ruta
+          </button>
+        </div>
+
+        <datalist id="nodes-datalist"></datalist>
+      </main>
+    </section>
+
+    <!-- ==================== PANTALLA 3: #VISUALIZACIÓN ==================== -->
+    <section id="screen-viz" class="screen" aria-label="Visualización">
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="screen-tag">#Visualización</span>
+        </div>
+        <button id="btn-back-form" class="btn btn-outline" type="button">
+          Regresar
+        </button>
+      </header>
+
+      <main class="viz-wrapper">
+        <div class="map-canvas">
+          <svg id="graph-svg" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid meet"></svg>
+
+          <!-- Tarjeta flotante de rutas -->
+          <aside class="route-card" aria-label="Comparación de rutas">
+            <h3>¿Qué ruta eliges?</h3>
+            <div class="route-option">
+              <span class="route-dot direct"></span>
+              <div>
+                <strong>Ruta D:</strong>
+                <span id="route-direct-text">-</span>
+              </div>
+            </div>
+            <div class="route-option">
+              <span class="route-dot best"></span>
+              <div>
+                <strong>Ruta N:</strong>
+                <span id="route-best-text">-</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="viz-footer">
+          <button id="btn-toggle-matrix" class="btn btn-outline" type="button">
+            Matriz de Adyacencia
+          </button>
+        </div>
+      </main>
+    </section>
+  </div>
+
+  <!-- Modal Matriz de Adyacencia -->
+  <div id="matrix-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="matrix-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="matrix-title">Matriz de Adyacencia (Km)</h2>
+        <button id="btn-close-matrix" class="btn btn-outline btn-sm" type="button">
+          Cerrar
+        </button>
+      </div>
+      <div id="matrix-container" class="matrix-scroll"></div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
